@@ -1,0 +1,56 @@
+{
+  "name": "campus-social",
+  "version": "1.0.0",
+  "description": "Rede social universitária com moderação IA em tempo real",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "deploy:backend": "supabase functions deploy server",
+    "deploy:frontend": "vercel --prod",
+    "deploy:all": "npm run deploy:backend && npm run deploy:frontend",
+    "logs:backend": "supabase functions logs server",
+    "logs:frontend": "vercel logs",
+    "seed": "curl -X POST $VITE_SUPABASE_URL/functions/v1/server/make-server-5a4a22cc/seed -H 'Authorization: Bearer $VITE_SUPABASE_ANON_KEY'",
+    "test:backend": "curl $VITE_SUPABASE_URL/functions/v1/server/make-server-5a4a22cc/health -H 'Authorization: Bearer $VITE_SUPABASE_ANON_KEY'"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@supabase/supabase-js": "^2.39.0",
+    "lucide-react": "latest",
+    "sonner": "^2.0.3",
+    "class-variance-authority": "latest",
+    "clsx": "latest",
+    "tailwind-merge": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "typescript": "^5.2.2",
+    "vite": "^5.2.0",
+    "tailwindcss": "^4.0.0",
+    "autoprefixer": "^10.4.18",
+    "postcss": "^8.4.35"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seu-usuario/campus-social.git"
+  },
+  "keywords": [
+    "rede-social",
+    "universidade",
+    "moderacao-ia",
+    "supabase",
+    "react",
+    "groq"
+  ],
+  "author": "Seu Nome",
+  "license": "MIT"
+}
